@@ -1,0 +1,399 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>肥鱼晨报 · 2026-12-21</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="肥鱼晨报">
+<meta property="og:image" content="https://jzy-shisan.github.io/morning-brief/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jzy-shisan.github.io/morning-brief/og.png">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#fffefb; --fg:#1c1a17; --muted:#8a847a;
+  --line:rgba(28,26,23,.10); --accent:#a8452a;
+  --serif: "Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
+  --sans: -apple-system,"Segoe UI","Microsoft YaHei UI","PingFang SC","Hiragino Sans GB",sans-serif;
+  --fs: 16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:var(--sans); font-size:var(--fs); line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  transition:background .35s ease,color .35s ease;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);
+  z-index:50;transition:width .1s linear;opacity:.85}
+.wrap{max-width:728px;margin:0 auto;padding:72px 28px 96px}
+
+/* 顶栏 */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.18em;color:var(--muted)}
+.tools{display:flex;gap:6px}
+.tools button{
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  font-family:var(--sans);font-size:12px;letter-spacing:.08em;
+  padding:5px 10px;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.tools button:hover{color:var(--fg);border-color:var(--muted)}
+.panel{
+  display:none;margin:0 0 40px;padding:16px 18px;border:1px solid var(--line);
+  border-radius:14px;background:var(--surface);
+}
+.panel.open{display:block}
+.panel .row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.panel .row > span{font-size:12px;color:var(--muted);letter-spacing:.1em;min-width:52px}
+.swatch{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+  position:relative;transition:.2s;display:flex;align-items:center;justify-content:center;padding:0}
+.swatch i{display:block;width:9px;height:9px;border-radius:50%}
+.swatch:hover{transform:scale(1.08)}
+.swatch[data-active="1"]{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--accent)}
+.sizewrap button{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);cursor:pointer;margin-right:4px}
+.sizewrap button[data-active="1"]{color:var(--accent);border-color:var(--accent)}
+.bgwrap{display:flex;align-items:center;gap:10px}
+.bgwrap input[type=color]{width:26px;height:26px;padding:0;border:1px solid var(--line);
+  border-radius:50%;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+.bgwrap input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+.bgwrap input[type=color]::-webkit-color-swatch{border:none;border-radius:50%}
+.bgwrap button{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);cursor:pointer}
+
+/* 领域切换 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 40px;
+  position:sticky;top:0;z-index:30;padding:10px 0 12px;
+  background:linear-gradient(var(--bg) 72%,transparent)}
+.tabs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--line);opacity:.5}
+.tabs button{
+  border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.1em;padding:5px 11px;border-radius:999px;
+  transition:.2s;
+}
+.tabs button:hover{color:var(--fg)}
+.tabs button[data-active="1"]{color:var(--accent);border-color:var(--line);background:var(--surface)}
+
+/* 头图区 */
+header{text-align:center;margin-bottom:44px;position:relative}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,42px);
+  line-height:1.3;margin:0 0 14px;letter-spacing:.01em}
+.date{font-size:13px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.tagline{margin-top:18px;font-family:var(--serif);font-size:15px;color:var(--muted);letter-spacing:.06em}
+.digest{margin:34px 0 6px;padding:18px 20px;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.digest .lb{display:block;font:600 11px/1 -apple-system,"PingFang SC",sans-serif;letter-spacing:.22em;color:var(--accent);margin-bottom:10px}
+.digest ol{margin:0;padding-left:1.35em}
+.digest li{margin:6px 0;font-size:15px;line-height:1.75}
+.digest li::marker{color:var(--muted);font-size:13px}
+.rule{width:36px;height:1px;background:var(--accent);margin:26px auto 0;opacity:.7}
+
+/* 板块 */
+section{margin:0 0 52px}
+.sechead{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+.sechead h2{font-family:var(--serif);font-size:17px;font-weight:600;margin:0;letter-spacing:.12em}
+.sechead h2::before{content:"";display:inline-block;width:5px;height:5px;margin-right:11px;
+  border:1px solid var(--accent);transform:rotate(45deg) translateY(-3px);opacity:.75}
+.sechead .n{font-size:11px;color:var(--muted);letter-spacing:.2em}
+.sechead .fill{flex:1;height:1px;background:var(--line);transform:translateY(-4px)}
+
+/* 条目 */
+article{padding:26px 0;border-top:1px solid var(--line)}
+article:first-of-type{border-top:none;padding-top:0}
+.hit{display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.16em;
+  color:var(--accent);margin-bottom:9px}
+.hit::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.hit .pin{font-size:10px;letter-spacing:.06em;color:var(--muted);margin-left:4px}
+h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.5;margin:0 0 12px;
+  letter-spacing:.005em}
+h3 a{color:inherit;text-decoration:none}
+h3 a:hover{color:var(--accent)}
+.orig{font-family:var(--sans);font-size:12.5px;line-height:1.65;color:var(--muted);
+  letter-spacing:.01em;margin:-6px 0 12px}
+.lead{margin:0 0 16px;color:var(--fg);opacity:.92;font-size:15.5px;line-height:1.9;
+  letter-spacing:.005em}
+.points{margin:0 0 4px;padding:0;list-style:none;font-size:14.5px;color:var(--fg);opacity:.78;
+  line-height:1.85}
+.points li{position:relative;padding-left:16px;margin:5px 0}
+.points li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent);opacity:.55}
+em.kw{font-style:normal;background:rgba(168,69,42,.16);border-radius:3px;padding:0 3px;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.verdict{margin:18px 0 0;padding:12px 0 12px 16px;border-left:2px solid var(--line);
+  font-size:14.5px;color:var(--fg);opacity:.88;line-height:1.85}
+.verdict .who{font-family:var(--serif);color:var(--accent);letter-spacing:.18em;margin-right:10px;
+  font-size:12.5px;white-space:nowrap}
+.verdict .said{display:inline}
+details{margin-top:14px}
+details summary{cursor:pointer;font-size:12.5px;color:var(--muted);letter-spacing:.12em;
+  list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋";font-size:11px;transition:transform .2s;color:var(--accent)}
+details[open] summary::before{content:"－"}
+details ul{margin:12px 0 0;padding-left:18px;font-size:14.5px;color:var(--muted);line-height:1.9}
+details ul li{margin:3px 0}
+.src{margin-top:16px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.src a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.src a:hover{color:var(--accent);border-color:var(--accent)}
+.more{margin-top:18px}
+.more button{background:transparent;border:none;padding:0;color:var(--muted);font-size:12.5px;
+  letter-spacing:.1em;cursor:pointer;border-bottom:1px dashed var(--line);font-family:var(--sans)}
+.more button:hover{color:var(--accent);border-color:var(--accent)}
+.hidden{display:none}
+.hidden-sec{display:none}
+.empty{font-size:13px;color:var(--muted);font-style:normal;padding:4px 0}
+
+/* 小公告栏 */
+.tips{border-top:1px solid var(--line);padding-top:34px;margin-top:8px}
+.tips h2{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.16em;
+  color:var(--muted);margin:0 0 20px}
+.tip{padding:14px 0;border-top:1px dashed var(--line)}
+.tip:first-of-type{border-top:none}
+.tip .cat{font-size:11px;letter-spacing:.2em;color:var(--accent);margin-bottom:6px}
+.tip .txt{font-size:15px}
+.tip .cm{margin-top:9px;font-size:13.5px;color:var(--muted);line-height:1.8}
+
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+  text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.1em;line-height:2}
+footer::before{content:"◦ ◦ ◦";display:block;margin-bottom:14px;font-size:9px;
+  letter-spacing:.5em;color:var(--accent);opacity:.5}
+
+@media (max-width:640px){
+  .wrap{padding:48px 20px 72px}
+  h3{font-size:19px}
+  .lead{font-size:15px}
+  .tabs{gap:4px;margin-bottom:34px}
+}
+@media print{
+  #progress,.tools,.panel,.more{display:none!important}
+  body{background:#fff}
+  article{break-inside:avoid}
+}
+</style>
+</head><body data-limit="2">
+<div id="progress"></div><div class="wrap">
+<div class="top">
+<div class="brand">肥鱼晨报</div>
+<div class="tools"><button id="tbtn" type="button">外观</button></div>
+</div>
+<div class="panel" id="panel">
+<div class="row"><span>配色</span><div style="display:flex;gap:10px"><button class="swatch" type="button" data-p="paper" data-vars="{&quot;--bg&quot;: &quot;#f6f4ef&quot;, &quot;--surface&quot;: &quot;#fffefb&quot;, &quot;--fg&quot;: &quot;#1c1a17&quot;, &quot;--muted&quot;: &quot;#8a847a&quot;, &quot;--line&quot;: &quot;rgba(28,26,23,.10)&quot;, &quot;--accent&quot;: &quot;#a8452a&quot;}" style="background:#f6f4ef;border-color:rgba(28,26,23,.10)" title="纸"><i style="background:#a8452a"></i></button><button class="swatch" type="button" data-p="ink" data-vars="{&quot;--bg&quot;: &quot;#f2f4f6&quot;, &quot;--surface&quot;: &quot;#fbfcfd&quot;, &quot;--fg&quot;: &quot;#16202a&quot;, &quot;--muted&quot;: &quot;#7d8894&quot;, &quot;--line&quot;: &quot;rgba(22,32,42,.10)&quot;, &quot;--accent&quot;: &quot;#2f5d8a&quot;}" style="background:#f2f4f6;border-color:rgba(22,32,42,.10)" title="墨"><i style="background:#2f5d8a"></i></button><button class="swatch" type="button" data-p="moss" data-vars="{&quot;--bg&quot;: &quot;#f3f4ee&quot;, &quot;--surface&quot;: &quot;#fcfdf8&quot;, &quot;--fg&quot;: &quot;#1d2118&quot;, &quot;--muted&quot;: &quot;#828777&quot;, &quot;--line&quot;: &quot;rgba(29,33,24,.10)&quot;, &quot;--accent&quot;: &quot;#4d6141&quot;}" style="background:#f3f4ee;border-color:rgba(29,33,24,.10)" title="苔"><i style="background:#4d6141"></i></button><button class="swatch" type="button" data-p="night" data-vars="{&quot;--bg&quot;: &quot;#15161a&quot;, &quot;--surface&quot;: &quot;#1c1e23&quot;, &quot;--fg&quot;: &quot;#e8e6e1&quot;, &quot;--muted&quot;: &quot;#8b8a86&quot;, &quot;--line&quot;: &quot;rgba(232,230,225,.12)&quot;, &quot;--accent&quot;: &quot;#d98b5f&quot;}" style="background:#15161a;border-color:rgba(232,230,225,.12)" title="夜"><i style="background:#d98b5f"></i></button></div></div>
+<div class="row"><span>背景</span><div class="bgwrap"><input type="color" id="bgpick" value="#f6f4ef" aria-label="自定义背景色"><button type="button" id="bgreset">恢复</button></div></div>
+<div class="row"><span>字号</span><div class="sizewrap"><button type="button" data-fs="15px">小</button><button type="button" data-fs="16px">中</button><button type="button" data-fs="17.5px">大</button></div></div>
+<div class="row"><span>条数</span><div class="sizewrap"><button type="button" data-den="1">少</button><button type="button" data-den="2">标准</button><button type="button" data-den="3">全</button></div></div>
+</div>
+<header>
+<h1>12 月 21 日</h1>
+<div class="date">2026-12-21 · 周一 · 约 <span id="mins">8</span> 分钟 · <span id="cnt">9 条</span></div>
+<div class="tagline">十分钟，过一遍今天</div>
+<div class="rule"></div>
+</header>
+<div class="digest"><span class="lb">今天三句话</span><ol><li>Anthropic被曝限制外部研究者用Claude做预训练研究，自家模型却不受限，引发AI行业公平性质疑。</li><li>纪检监察机关将医保基金管理列为整治重点，医保基金是群众看病钱救命钱，涉及资金安全与民生。</li><li>动物实验显示一种天然肽类分子可减重并抑制食欲，且未出现GLP-1类减重药的恶心等副作用。</li></ol></div>
+<nav class="tabs" id="tabs"><button type="button" data-view="all" data-active="1">全部</button><button type="button" data-view="tech">科技 AI</button><button type="button" data-view="biz">商业财经</button><button type="button" data-view="society">社会热点</button><button type="button" data-view="life">生活健康</button><button type="button" data-view="digital">数码娱乐</button></nav>
+<section data-dom="tech">
+<div class="sechead">
+<h2>科技 AI</h2>
+<span class="n">01</span><span class="fill"></span>
+</div>
+<article class="" data-hit="0" data-ord="1" data-dom="tech"><h3><a href="https://www.qbitai.com/2026/12/518018.html" target="_blank" rel="noopener">A社对外限速对内放行，下一代Opus不许外人用于大模型预训练（A社限制外部用Claude做预训练研究，自家模型却不受限）</a></h3><p class="lead">A社（Anthropic）被曝对外部研究者设限，禁止使用Claude（其大模型产品）开展预训练相关研究，而自家下一代Opus模型的训练则完全不受此约束。这种做法把模型能力当作竞争壁垒而非公共研究工具，等于在AI基础研究上划出一条内外有别的线。值得注意的不是限速本身，而是它暴露的行业逻辑：当预训练成为最稀缺的know-how（专有知识），头部厂商更倾向于把模型当护城河来经营，开放研究的外衣下其实是选择性开放。</p><ul class="points"><li>限制对象是外部研究者，用途限定在预训练研究，日常推理调用不受影响。</li><li>自家下一代Opus（A社旗舰模型系列）的训练不受同等限制，形成内外双标。</li><li>预训练数据与配方正成为头部厂商最核心的商业机密，开放度持续收缩。</li><li>此举可能抬高学术界复现与对比研究的门槛，加剧算力与数据的不对称。</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">A社这手不算意外，开放是姿态，护城河是生意。真正要看的是限制条款写得多细、执行得多严，别最后变成对学术界的软性劝退。对普通用户没影响，但做预训练研究的团队得重新算账了。</span></blockquote><div class="src">量子位 · <a href="https://www.qbitai.com/2026/12/518018.html" target="_blank" rel="noopener">原文</a></div></article>
+</section>
+<section data-dom="biz">
+<div class="sechead">
+<h2>商业财经</h2>
+<span class="n">03</span><span class="fill"></span>
+</div>
+<article class="" data-hit="0" data-ord="1" data-dom="biz"><h3><a href="http://www.xueqiu.com/5672579962/421647893" target="_blank" rel="noopener">AI算力投资：唯二阶导不破（AI算力投资逻辑转向：从全行业加速度到结构性二阶导）</a></h3><p class="lead">一份A股视角的算力投资分析认为，AI Capex（资本开支）正从全行业二阶导（增速的加速度）行情降级为一阶导（增速本身）行情，普涨阶段结束。但IT行业受需求与技术双因素驱动，技术升级换代仍会在局部制造二阶导为正的赛道，如3D封装、HBM（高带宽内存）、CPO（共封装光学）、HDI PCB（高密度互连印制板）、液冷等。核心提醒是：涨价与业绩创新高不等于股价还有空间，加速度转负往往先于业绩见顶。</p><ul class="points"><li>存储板块被视为样板：10%的供需缺口带来约500%涨价，完整走完一轮二阶导周期。</li><li>2026年三季度DRAM合约价环比涨幅收窄至13%-18%，NAND收窄至10%-15%，价格仍涨但加速度掉头。</li><li>光纤光缆、MLCC（多层陶瓷电容）、中低端CCL（覆铜板）、InP Wafer（磷化铟晶圆）等靠涨价拉估值的赛道面临均值回归。</li><li>文中点名NPO/CPO、HDI PCB、液冷等方向未来三年可能维持二阶导为正。</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">这篇把“增速高”和“增速还能更快”拆开讲，算是把景气度投资的底裤扒了。存储那段复盘够狠，业绩新高股价不动的老剧本又演一遍。但点名个股的部分当参考就行，二阶导这东西事后看都清楚，事前判断全靠猜。</span></blockquote><div class="src">雪球 · <a href="http://www.xueqiu.com/5672579962/421647893" target="_blank" rel="noopener">原文</a></div></article>
+<article class="" data-hit="0" data-ord="2" data-dom="biz"><h3><a href="https://www.cnbc.com/investingclub/2026/12/20/3-big-things-were-watching-in-the-holiday-shortened-trading-week-ahead.html" target="_blank" rel="noopener">假期缩短的交易周关注美联储通胀指标与楼市就业数据</a></h3><p class="orig">3 big things we&#x27;re watching in the holiday-shortened trading week ahead</p><p class="lead">因假期缩短的交易周里，市场焦点集中在美联储偏好的通胀指标，同时还将迎来住房市场与劳动力市场的数据更新。这三组数据分别对应政策利率路径、利率敏感型行业和就业韧性，是判断降息节奏的关键拼图。在数据空窗期缩短的背景下，单份数据的边际影响会被放大，市场对通胀读数与就业修正的敏感度明显上升。</p><ul class="points"><li>美联储偏好的通胀指标将公布，市场据此校准后续利率路径预期。</li><li>住房市场数据更新，反映高利率环境下需求与供给的冷热变化。</li><li>劳动力市场数据同步出炉，就业韧性与薪资走势仍是政策分歧核心。</li><li>假期因素压缩交易时间，数据发布后的波动可能被放大。</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">一周三份数据，说白了就是给降息预期找证据。通胀读数只要不超预期，市场大概率先涨为敬；住房数据别太当真，利率敏感行业的滞后性摆在那。真正要盯的是就业修正，那玩意儿才是能改剧本的东西。</span></blockquote><div class="src">CNBC · <a href="https://www.cnbc.com/investingclub/2026/12/20/3-big-things-were-watching-in-the-holiday-shortened-trading-week-ahead.html" target="_blank" rel="noopener">原文</a></div></article>
+<article class="hidden" data-hit="0" data-ord="3" data-dom="biz"><h3><a href="https://www.jiemian.com/article/15468228.html" target="_blank" rel="noopener">经济日报金观平：防止资本异化为创新“堵门人”（经济日报发文警示资本借技术优势构筑垄断壁垒）</a></h3><p class="lead">经济日报评论文章提出防止资本异化为创新的堵门人，主张疏堵结合，推动资本回归扶持创新、赋能产业的本位。文章强调对算法共谋、排他性协议、掠夺性定价等行为保持执法刚性，依法查处利用技术与资本优势排除、限制竞争的做法。核心判断是：技术优势应靠持续创新维持，而非靠封闭壁垒固化；守住公平竞争底线，原始创新和产业链竞争力才有支撑。</p><ul class="points"><li>点名算法共谋、排他性协议、掠夺性定价三类破坏公平竞争的行为。</li><li>要求完善反垄断与公平竞争规制，对上述行为保持执法刚性。</li><li>强调资本不能无序扩张，也不能妨碍创新，需回归赋能产业本位。</li><li>提出科技、产业、金融循环顺畅运转是产业链竞争力的支撑。</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">文章措辞不算重，但指向明确：平台把技术优势变成准入壁垒，执法就要跟上。算法共谋这类新形态取证难、认定难，光喊刚性没用，得看有没有可落地的认定标准。对头部平台是提醒，对中小创新者是信号，别急着解读成风向突变。</span></blockquote><div class="src">界面新闻 · <a href="https://www.jiemian.com/article/15468228.html" target="_blank" rel="noopener">原文</a></div></article>
+<div class="more"><button type="button">还有 1 条 · 展开</button></div>
+</section>
+<section data-dom="society">
+<div class="sechead">
+<h2>社会热点</h2>
+<span class="n">03</span><span class="fill"></span>
+</div>
+<article class="" data-hit="0" data-ord="1" data-dom="society"><h3><a href="https://www.chinanews.com.cn/sh/2026/12-21/10752169.shtml" target="_blank" rel="noopener">短剧让年轻人“上头”，思政教育如何回应（高校教师研究微短剧成瘾，思政教育面临新课题）</a></h3><p class="lead">华中师范大学马克思主义学院教师张楠楠发表论文，探讨当代青年类麦当劳化微短剧成瘾的逻辑，研究源于教学观察：部分大学生在课间、睡前、排队、食堂等碎片时间刷微短剧，有人本想刷5分钟放松却消耗两三个小时，明知要写作业备考仍控制不住点开App（应用程序）。这提示思政教育面对的不只是内容问题，更是注意力被算法切割后的行为习惯问题。</p><ul class="points"><li>研究缘起于授课、谈心、主题班会中的教学观察，属实证性探究。</li><li>学生自述碎片时间刷剧，单次时长常从5分钟失控到两三小时。</li><li>论文用类麦当劳化概念分析微短剧成瘾的机制与逻辑。</li><li>问题指向自控失效而非单纯内容偏好，涉及学习与备考被挤占。</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">这篇论文的价值不在结论多新，而在把学生自述的失控时长摆上台面。微短剧的钩子设计本来就是冲着注意力去的，怪学生自制力差没意思。思政教育要回应，得先承认对手是算法不是内容，光讲道理拦不住手指。</span></blockquote><div class="src">中新网 · 社会 · <a href="https://www.chinanews.com.cn/sh/2026/12-21/10752169.shtml" target="_blank" rel="noopener">原文</a></div></article>
+<article class="" data-hit="0" data-ord="2" data-dom="society"><h3><a href="https://www.chinanews.com.cn/gn/2026/12-21/10752154.shtml" target="_blank" rel="noopener">守护群众“看病钱” 整治医保基金管理领域多发问题（纪检监察机关重点整治医保基金管理领域突出问题）</a></h3><p class="lead">在群众身边不正之风和腐败问题集中整治中，医保基金管理领域成为各级纪检监察机关查处的重点之一。医保基金是群众的看病钱和救命钱，其管理涉及资金安全与民生福祉，一旦出现违规使用或侵占行为，直接损害参保人利益。此次整治将医保基金管理列为重点，意味着监管重心从制度层面下沉到具体执行环节，针对的是基金使用中多发、易发的突出问题。对普通参保人而言，基金监管趋严有助于保障报销资金不被挪用，但整治成效最终要看查处力度和追缴结果。</p><ul class="points"><li>医保基金被称为群众的看病钱和救命钱，直接关系民生福祉</li><li>整治聚焦医保基金管理领域存在的突出问题</li><li>各级纪检监察机关将医保基金管理列为查处重点之一</li><li>整治背景是群众身边不正之风和腐败问题集中整治行动</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">医保基金被挪用、套取的老问题又上了整治清单，说明监管还有漏洞没堵住。查处重点明确是好事，但关键看追回多少、问责到谁。别光看通报数量，要看基金池子有没有真正守住。</span></blockquote><div class="src">中新网 · 国内 · <a href="https://www.chinanews.com.cn/gn/2026/12-21/10752154.shtml" target="_blank" rel="noopener">原文</a></div></article>
+<article class="hidden" data-hit="0" data-ord="3" data-dom="society"><h3><a href="https://www.solidot.org/story?sid=86216" target="_blank" rel="noopener">越来越多的欧美男性终身未婚（欧美男性终身未婚比例上升，与女性教育程度提高同步）</a></h3><p class="lead">基于人口普查记录的分析显示，越来越多欧美男性终身未婚，这一趋势与女性受教育程度提高同步发生。研究考虑了同居但未登记结婚的情况后，年轻一代男性从未与伴侣同居过的比例仍高于女性，且差距在扩大。在多数西方国家，女性完成高等教育的比例已超过男性，经济独立程度随之提高，更倾向于寻找教育程度和社会经济地位相近的伴侣，教育程度较低、经济地位较弱的男性因此面临更激烈的择偶竞争。研究者建议加强对男性教育的重视、提高其社会经济机会，而非降低女性机会。</p><ul class="points"><li>分析基于人口普查记录，覆盖欧美多国数据</li><li>年轻一代男性从未与伴侣同居过的比例高于女性，差距持续扩大</li><li>多数西方国家女性完成高等教育的比例已超过男性</li><li>女性经济独立后更倾向选择教育程度和社会经济地位相近的伴侣</li><li>研究者主张提升男性教育和社会经济机会，而非压低女性机会</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">数据摆得清楚，但别急着把未婚率上升全算到女性受教育头上。婚恋市场失衡是结构问题，教育差距只是其中一环。真正该问的是男性教育为何掉队，以及经济机会分配出了什么毛病。</span></blockquote><div class="src">Solidot · <a href="https://www.solidot.org/story?sid=86216" target="_blank" rel="noopener">原文</a></div></article>
+<div class="more"><button type="button">还有 1 条 · 展开</button></div>
+</section>
+<section data-dom="life">
+<div class="sechead">
+<h2>生活健康</h2>
+<span class="n">02</span><span class="fill"></span>
+</div>
+<article class="" data-hit="0" data-ord="1" data-dom="life"><h3><a href="https://www.statnews.com/2026/12/20/congress-passes-health-package-confirms-surgeon-general-nicole-saphier/?utm_campaign=rss" target="_blank" rel="noopener">美国参议院通过大型医疗政策法案并确认多名卫生官员提名</a></h3><p class="orig">STAT+: Congress passes major health package, confirms surgeon general and HHS appointees</p><p class="lead">美国参议院在周日凌晨通过了一项包含多项医疗保健政策的大型法案，同时确认了总统特朗普提名的多名卫生领域官员，其中包括卫生总监（Surgeon General）和卫生与公众服务部（HHS）的人事任命。这一动作意味着美国联邦层面的医疗政策框架和卫生系统人事布局同时推进，政策与执行团队一并落定。对关注美国医疗体系走向的人来说，法案内容和人事组合将共同影响药品监管、公共卫生应急和医保政策的方向，后续需要看具体条款如何落地。</p><ul class="points"><li>参议院通过的法案涵盖多项医疗保健政策</li><li>同一时段确认了特朗普提名的多名卫生领域官员</li><li>确认人选包括卫生总监和卫生与公众服务部相关任命</li><li>表决发生在周日凌晨，政策与人事推进同步进行</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">政策包和人事一起过，效率是有了，但内容细节还没摊开。医疗政策最怕大包大揽后执行走样，卫生总监和HHS的人选能不能扛住压力才是看点。先别急着叫好，等条款落地再说。</span></blockquote><div class="src">STAT News · <a href="https://www.statnews.com/2026/12/20/congress-passes-health-package-confirms-surgeon-general-nicole-saphier/?utm_campaign=rss" target="_blank" rel="noopener">原文</a></div></article>
+<article class="" data-hit="0" data-ord="2" data-dom="life"><h3><a href="https://www.nature.com/articles/d41586-026-04072-1" target="_blank" rel="noopener">天然肽类分子可减重并抑制食欲，未出现GLP-1类药物副作用</a></h3><p class="orig">Peptide cuts weight and appetite — without side effects of GLP-1 drugs</p><p class="lead">一项动物实验显示，给肥胖小鼠注射一种天然分子肽后，小鼠食物摄入量减少、体脂下降，且未表现出通常被认为指示恶心反应的行为。GLP-1（胰高血糖素样肽-1）类减重药物虽然有效，但恶心等胃肠道副作用是常见困扰，这项研究的意义在于找到一种可能绕开该副作用路径的候选分子。不过目前数据仅来自小鼠模型，距离人体试验和实际应用还有较长距离，减重效果能否在人体复现、长期安全性如何，都是待验证的问题。</p><ul class="points"><li>实验对象为肥胖小鼠，给予天然分子肽后食物摄入减少</li><li>小鼠体脂下降，未出现指示恶心反应的行为</li><li>GLP-1类药物常见副作用为恶心等胃肠道反应</li><li>研究尚处动物实验阶段，人体效果和安全性未验证</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">小鼠身上有效不等于人身上管用，减重药领域最不缺的就是动物实验好消息。绕开恶心副作用的方向对，但别把天然分子四个字当卖点。等人体试验数据出来再兴奋也不迟。</span></blockquote><div class="src">Nature · <a href="https://www.nature.com/articles/d41586-026-04072-1" target="_blank" rel="noopener">原文</a></div></article>
+<div class="more"><button type="button">还有 0 条 · 展开</button></div>
+</section>
+<section data-dom="digital">
+<div class="sechead">
+<h2>数码娱乐</h2>
+<span class="n">03</span><span class="fill"></span>
+</div>
+<article class="" data-hit="1" data-ord="1" data-dom="digital"><div class="hit">关键词 · 芯片、开源<span class="pin">已置顶</span></div><h3><a href="https://www.ithome.com/1/044/863.htm" target="_blank" rel="noopener">nxnative 让 Switch 游戏在苹果 Mac 上原生运行，已有 68 款 Switch 2 游戏完成测试</a></h3><p class="lead">一个名为 nxnative 的<em class="kw">开源</em>项目今年 10 月问世，目标是让任天堂 Switch 游戏在苹果自研<em class="kw">芯片</em>上原生运行，不必模拟 Switch 的 CPU。据社区维护的兼容性追踪网站，该项目已测试 684 款游戏，涵盖两代 Switch 主机，其 GitHub 仓库列出 68 款已在 Mac 上测试的 Switch 2 游戏。性能表现分化明显：M6 <em class="kw">芯片</em>上《马力欧卡丁车世界》和《超级马力欧银河 2》能跑满 60fps，而《刺客信条：影》开场平均帧率不足 15fps。Switch 2 与苹果<em class="kw">芯片</em>同为 Arm 指令集架构，但 GPU 来自英伟达，图形渲染要改接到苹果的 Metal（图形 API），这是项目最难的环节。</p><ul class="points"><li>兼容性追踪网站显示已测试 684 款游戏，覆盖初代 Switch 与 Switch 2 两代主机</li><li>M6 芯片、16GB 内存的 Mac 上，《马力欧卡丁车世界》蘑菇杯首场比赛达到 60fps</li><li>《咚奇刚蕉力全开》在 M4 Pro 上多轮 5 分钟测试维持 60fps，复杂场景短暂降至 30fps</li><li>《超级马力欧银河 2 Nintendo Switch 2 版》在 M6 上以原生 1080p、60fps 跑完首个可玩关卡</li><li>《刺客信条：影》在 M6 上开场京都场景平均帧率不到 15fps，《星球大战：亡命之徒》开场 3D 场景约 30fps</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">开源项目能把两代 Switch 游戏搬到 Mac 上原生跑，方向是对的，但 684 款里真正跑顺的只是少数。M6 上 60fps 好看，M4 Pro 掉帧、育碧大作不足 15fps 才是真实水位。别被「原生运行」四个字带偏，它省的是 CPU 模拟，GPU 那关还得靠 Metal 重写，兼容列表会长期参差不齐。</span></blockquote><div class="src">IT之家 · <a href="https://www.ithome.com/1/044/863.htm" target="_blank" rel="noopener">原文</a></div></article>
+<article class="" data-hit="0" data-ord="2" data-dom="digital"><h3><a href="https://www.yystv.cn/p/14794" target="_blank" rel="noopener">影响了无数游戏的《双峰》，终于要出官方游戏了（大卫·林奇去世后双峰将推出官方游戏，游戏圈集体悼念）</a></h3><p class="lead">2025年1月中旬，导演大卫·林奇去世，享年78岁，游戏圈掀起集体悼念，小岛秀夫、ConcernedApe、Sam Lake等创作者纷纷致意，多位开发者承认《双峰》深刻影响了他们的作品。三十多年来，《双峰》的外来侦探、偏远小镇、红丝绒窗帘异空间等元素成为悬疑、恐怖与解谜游戏的灵感来源，但这部被游戏人奉为经典的剧集一直缺少官方改编游戏。如今官方游戏终于要推出，填补了这一空白，也让林奇遗产在游戏领域有了正式延续。</p><ul class="points"><li>大卫·林奇于2025年1月中旬去世，享年78岁</li><li>小岛秀夫、ConcernedApe、Sam Lake等游戏创作者公开悼念</li><li>《心灵杀手2》内部开发代号取自林奇随笔集《钓大鱼》</li><li>《双峰》标志性元素长期被悬疑恐怖游戏借鉴致敬</li><li>官方改编游戏此前一直空白，如今确定推出</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">林奇的作品养活了大半个悬疑游戏圈，官方游戏却拖到现在才出，多少有点讽刺。改编好坏要看谁来做，别拿情怀当免死金牌。红房间和黑咖啡不是贴图素材，做砸了粉丝第一个不答应。</span></blockquote><div class="src">游研社 · <a href="https://www.yystv.cn/p/14794" target="_blank" rel="noopener">原文</a></div></article>
+<article class="hidden" data-hit="0" data-ord="3" data-dom="digital"><h3><a href="https://www.ign.com/articles/best-deals-for-december-20-2026" target="_blank" rel="noopener">周末游戏促销：《密特罗德 4》《塞尔达传说：时之笛》等打折</a></h3><p class="orig">The Best Deals Today: Metroid Prime 4, Hyrule Warriors: Age of Imprisonment, Control Resonant, and More</p><p class="lead">周末促销集中上新，折扣覆盖多款 Switch 2 与跨平台游戏。《密特罗德 4：超越》在 Target 降至 29.99 美元，评测给出 8/10，评价为一次整体起伏但巅峰时刻足以配得上系列名号的回归。《塞尔达传说：时之笛》重制版实体版优惠 10 美元，被评为 2026 年最佳游戏之一。同期还有《海拉鲁勇士：囚禁时代》《乐高蝙蝠侠：黑暗骑士遗产》《AirPods Pro 3》和《暗喻幻想：ReFantazio》参与降价。这轮促销的特点是主机新作与配件混搭，适合补票，但折扣力度普遍在 10 美元上下，算不上清仓。</p><ul class="points"><li>《密特罗德 4：超越》在 Target 售价 29.99 美元，评测 8/10，称其起伏但高光足够</li><li>《塞尔达传说：时之笛》重制版实体版立减 10 美元，被列为 2026 年最佳游戏之一</li><li>《海拉鲁勇士：囚禁时代》与《乐高蝙蝠侠：黑暗骑士遗产》同列本周末折扣名单</li><li>《AirPods Pro 3》与《暗喻幻想：ReFantazio》一并参与促销，覆盖硬件与角色扮演游戏</li></ul><blockquote class="verdict"><span class="who">大肥鱼</span><span class="said">这轮促销看着热闹，实际就是各降十美元，属于常规周末档。真正有分量的是《密特罗德 4：超越》29.99 美元和《时之笛》实体版减 10 美元，其余多是陪跑。想补票的可以下手，指望捡漏的就别等了，这种幅度下周大概率还在。</span></blockquote><div class="src">IGN · <a href="https://www.ign.com/articles/best-deals-for-december-20-2026" target="_blank" rel="noopener">原文</a></div></article>
+<div class="more"><button type="button">还有 1 条 · 展开</button></div>
+</section>
+<footer>生成于 2026-12-21 08:58 · 大肥鱼晨报 v2 · 本次未取到：华尔街见闻（URLError） · 每天 06:00 自动更新</footer>
+</div>
+<script>window.PRESETS_HASH={"paper": {"--bg": "#f6f4ef", "--surface": "#fffefb", "--fg": "#1c1a17", "--muted": "#8a847a", "--line": "rgba(28,26,23,.10)", "--accent": "#a8452a"}, "ink": {"--bg": "#f2f4f6", "--surface": "#fbfcfd", "--fg": "#16202a", "--muted": "#7d8894", "--line": "rgba(22,32,42,.10)", "--accent": "#2f5d8a"}, "moss": {"--bg": "#f3f4ee", "--surface": "#fcfdf8", "--fg": "#1d2118", "--muted": "#828777", "--line": "rgba(29,33,24,.10)", "--accent": "#4d6141"}, "night": {"--bg": "#15161a", "--surface": "#1c1e23", "--fg": "#e8e6e1", "--muted": "#8b8a86", "--line": "rgba(232,230,225,.12)", "--accent": "#d98b5f"}};</script>
+<script>
+(function(){
+  var root=document.documentElement, KEY='fyb-share-theme';
+  var sw=document.querySelectorAll('.swatch');
+  var sz=document.querySelectorAll('.sizewrap button');
+  var saved=null;
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  function apply(cfg){
+    if(!cfg) return;
+    if(cfg.vars){for(var k in cfg.vars){root.style.setProperty(k,cfg.vars[k])}}
+    if(cfg.fs){root.style.setProperty('--fs',cfg.fs)}
+    sw.forEach(function(b){b.dataset.active = (b.dataset.p===cfg.p)?'1':'0'});
+    sz.forEach(function(b){b.dataset.active = (b.dataset.fs===cfg.fs)?'1':'0'});
+  }
+  function save(cfg){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
+  sw.forEach(function(b){
+    b.addEventListener('click',function(){
+      var vars=JSON.parse(b.dataset.vars);
+      var cur={p:b.dataset.p,vars:vars,fs:(saved&&saved.fs)||''};
+      Object.keys(vars).forEach(function(k){root.style.setProperty(k,vars[k])});
+      apply(cur);save(cur);
+    });
+  });
+  sz.forEach(function(b){
+    b.addEventListener('click',function(){
+      var fs=b.dataset.fs, vars=saved?saved.vars:null, p=saved?saved.p:'paper';
+      var cur={p:p,vars:vars,fs:fs};
+      apply(cur);save(cur);
+    });
+  });
+  var t=document.getElementById('tbtn'), panel=document.getElementById('panel');
+  // #night 这类链接可直接指定配色；#panel 展开外观面板
+  (function(){
+    var h=(location.hash||'').replace('#','');
+    if(h && window.PRESETS_HASH && PRESETS_HASH[h]){
+      var v=PRESETS_HASH[h];
+      Object.keys(v).forEach(function(k){root.style.setProperty(k,v[k])});
+      var c={p:h,vars:v,fs:(saved&&saved.fs)||''}; save(c); apply(c);
+    }
+  })();
+  if(t){t.addEventListener('click',function(){panel.classList.toggle('open')})}
+  if((location.hash||'').indexOf('panel')>=0 && panel){panel.classList.add('open')}
+
+  // 条数密度：每个板块只露前 N 条，其余折叠进「还有 N 条」
+  var DKEY='fyb-share-density';
+  var dens=localStorage.getItem(DKEY)||document.body.getAttribute('data-limit')||'2';
+  if(['1','2','3'].indexOf(dens)<0){dens='2'}
+  var dn=document.querySelectorAll('.panel button[data-den]');
+  var VIEW='all';
+  function layout(){
+    var total=0;
+    Array.prototype.forEach.call(document.querySelectorAll('section'),function(s){
+      var inView=(VIEW==='all')||(s.getAttribute('data-dom')===VIEW);
+      s.classList.toggle('hidden-sec',!inView);
+      if(!inView){return}
+      var open=s.classList.contains('open');
+      var arts=s.querySelectorAll('article'), shown=0;
+      Array.prototype.forEach.call(arts,function(a){
+        var ord=parseInt(a.getAttribute('data-ord'),10)||0;
+        var hide=!open && ord>parseInt(dens,10);
+        a.classList.toggle('hidden',hide);
+        if(!hide){shown++}
+      });
+      total+=shown;
+      var btn=s.querySelector('.more button');      if(btn){
+        var rest=arts.length-shown;
+        if(rest>0){btn.style.display='';btn.textContent='还有 '+rest+' 条 · 展开'}
+        else{btn.style.display='none'}
+      }
+    });
+    var cnt=document.getElementById('cnt');
+    if(cnt){cnt.textContent=total+' 条'}
+    var mins=document.getElementById('mins');
+    if(mins){
+      var chars=0;
+      Array.prototype.forEach.call(document.querySelectorAll('article:not(.hidden)'),function(a){
+        if(a.closest('section.hidden-sec')){return}
+        chars+=a.textContent.length;
+      });
+      mins.textContent=Math.max(1,Math.round(chars/480));
+    }
+    Array.prototype.forEach.call(dn,function(b){b.dataset.active=(b.dataset.den===dens)?'1':'0'});
+  }
+  Array.prototype.forEach.call(dn,function(b){
+    b.addEventListener('click',function(){
+      dens=b.dataset.den;
+      try{localStorage.setItem(DKEY,dens)}catch(e){}
+      layout();
+    });
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.more button'):null;
+    if(!b){return}
+    var s=b.closest('section');
+    if(s){s.classList.add('open');layout()}
+  });
+
+  // 领域切换：全部 / 科技AI / 商业财经 / 社会热点 / 生活健康 / 数码娱乐
+  var tabs=document.querySelectorAll('.tabs button');
+  function setView(v){
+    VIEW=v;
+    Array.prototype.forEach.call(tabs,function(x){
+      x.setAttribute('data-active',x.getAttribute('data-view')===v?'1':'0')
+    });
+    layout();
+  }
+  Array.prototype.forEach.call(tabs,function(b){
+    b.addEventListener('click',function(){
+      setView(b.getAttribute('data-view'));
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+  // #tech / #life 这类链接可直接打开某个领域
+  (function(){
+    var h=(location.hash||'').replace('#','');
+    if(!h){return}
+    Array.prototype.forEach.call(tabs,function(b){
+      if(b.getAttribute('data-view')===h){setView(h)}
+    });
+  })();
+
+  // 自定义背景色：按亮度自动配前景色，保证可读
+  var pick=document.getElementById('bgpick'), reset=document.getElementById('bgreset');
+  function lum(hex){
+    var m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||'');
+    if(!m){return 1}
+    var r=parseInt(m[1],16)/255,g=parseInt(m[2],16)/255,b=parseInt(m[3],16)/255;
+    return 0.2126*r+0.7152*g+0.0722*b;
+  }
+  function applyBg(hex){
+    var dark=lum(hex)<0.45;
+    var v= dark
+      ? {'--bg':hex,'--surface':'rgba(255,255,255,.05)','--fg':'#f2ede4','--muted':'#9d968c','--line':'rgba(255,255,255,.14)','--accent':'#d98b5f'}
+      : {'--bg':hex,'--surface':'rgba(0,0,0,.03)','--fg':'#1d1b18','--muted':'#7d776d','--line':'rgba(0,0,0,.13)','--accent':'#a8452a'};
+    Object.keys(v).forEach(function(k){root.style.setProperty(k,v[k])});
+    try{localStorage.setItem(KEY+'-bg',hex)}catch(e){}
+  }
+  if(pick){
+    var savedBg=null;
+    try{savedBg=localStorage.getItem(KEY+'-bg')}catch(e){}
+    if(savedBg){pick.value=savedBg;applyBg(savedBg)}
+    pick.addEventListener('input',function(){applyBg(pick.value)});
+  }
+  if(reset){
+    reset.addEventListener('click',function(){
+      try{localStorage.removeItem(KEY+'-bg');localStorage.removeItem(KEY)}catch(e){}
+      location.reload();
+    });
+  }
+  layout();
+  // 阅读进度
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body></html>
